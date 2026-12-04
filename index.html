@@ -21,7 +21,12 @@
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/styles.css" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f141c'/%3E%3Cpolygon points='11,8 25,16 11,24' fill='%23f59e0b'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
     <header class="site-header">
@@ -69,10 +74,9 @@
               <iframe
                 id="game-iframe"
                 title="Game Viewport"
-                src="about:blank"
                 allowfullscreen
                 loading="eager"
-                sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-forms"
+                sandbox="allow-scripts allow-pointer-lock allow-forms"
               ></iframe>
             </div>
 
@@ -107,7 +111,7 @@
             <div class="featured-media">
               <img
                 id="featured-thumb"
-                src="/src/assets/images/thumb_snake_1796365825236.jpg"
+                src="./src/assets/images/thumb_snake_1796365825236.jpg"
                 alt="Featured game preview"
                 referrerpolicy="no-referrer"
               />
@@ -267,6 +271,6 @@
       </div>
     </dialog>
 
-    <script type="module" src="/app.js"></script>
+    <script type="module" src="./app.js"></script>
   </body>
 </html>

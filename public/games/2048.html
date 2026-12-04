@@ -125,9 +125,16 @@
       2048: ['#fbbf24', '#0b0f16'],
     };
 
+    function getBest(key) {
+      try { return Number(localStorage.getItem(key) || 0); } catch { return 0; }
+    }
+    function saveBest(key, val) {
+      try { localStorage.setItem(key, String(val)); } catch {}
+    }
+
     let grid = [];
     let score = 0;
-    let best = Number(localStorage.getItem('best_2048') || 0);
+    let best = getBest('best_2048');
     let won = false;
     bestEl.textContent = best;
 
@@ -162,7 +169,7 @@
       if (score > best) {
         best = score;
         bestEl.textContent = best;
-        localStorage.setItem('best_2048', String(best));
+        saveBest('best_2048', best);
       }
     }
 

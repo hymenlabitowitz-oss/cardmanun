@@ -86,7 +86,14 @@
     const bestEl = document.getElementById('best');
     const overlay = document.getElementById('overlay');
 
-    let best = Number(localStorage.getItem('dodger_best') || 0);
+    function getBest(key) {
+      try { return Number(localStorage.getItem(key) || 0); } catch { return 0; }
+    }
+    function saveBest(key, val) {
+      try { localStorage.setItem(key, String(val)); } catch {}
+    }
+
+    let best = getBest('dodger_best');
     bestEl.textContent = best;
 
     const stars = Array.from({ length: 55 }, () => ({
@@ -181,7 +188,7 @@
         if (score > best) {
           best = score;
           bestEl.textContent = best;
-          localStorage.setItem('dodger_best', String(best));
+          saveBest('dodger_best', best);
         }
       }
     }

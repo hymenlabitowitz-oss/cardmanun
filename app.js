@@ -74,7 +74,13 @@ function saveCustomGames(games) {
 function isSafeIframeUrl(url) {
   const trimmed = String(url || '').trim();
   if (!trimmed) return false;
-  if (trimmed.startsWith('/games/') || trimmed.startsWith('./games/')) return true;
+  if (
+    trimmed.startsWith('/games/') ||
+    trimmed.startsWith('./games/') ||
+    trimmed.startsWith('./public/games/')
+  ) {
+    return true;
+  }
   try {
     const parsed = new URL(trimmed, window.location.origin);
     return parsed.protocol === 'https:' || parsed.protocol === 'http:';
@@ -363,7 +369,7 @@ function launchGame(game) {
 
 function closePlayer() {
   state.activeGameId = null;
-  els.gameIframe.src = 'about:blank';
+  els.gameIframe.removeAttribute('src');
   els.playerStage.hidden = true;
   renderCatalog();
 }
@@ -371,7 +377,7 @@ function closePlayer() {
 function reloadPlayer() {
   const current = getAllGames().find((g) => g.id === state.activeGameId);
   if (!current) return;
-  els.gameIframe.src = 'about:blank';
+  els.gameIframe.removeAttribute('src');
   window.setTimeout(() => {
     els.gameIframe.src = current.iframe;
     els.gameIframe.focus();
@@ -527,17 +533,37 @@ function wireEvents() {
   });
 }
 
+async function loadGamesCatalog() {
+  const candidates = ['./games.json', './public/games.json'];
+  for (const url of candidates) {
+    try {
+      const response = await fetch(url);
+      if (response.ok) {
+        const data = await response.json();
+        const list = Array.isArray(data) ? data : [];
+        if (url.includes('/public/')) {
+          return list.map((g) => ({
+            ...g,
+            iframe: typeof g.iframe === 'string' && g.iframe.startsWith('./games/')
+              ? g.iframe.replace('./games/', './public/games/')
+              : g.iframe,
+          }));
+        }
+        return list;
+      }
+    } catch {
+      // Try next candidate
+    }
+  }
+  throw new Error('Unable to load games.json');
+}
+
 async function init() {
   state.customGames = loadCustomGames();
   wireEvents();
 
   try {
-    const response = await fetch('/games.json');
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
-    }
-    const data = await response.json();
-    state.baseGames = Array.isArray(data) ? data : [];
+    state.baseGames = await loadGamesCatalog();
     updateFeaturedSection();
     updateCategoryUI('All');
   } catch (err) {

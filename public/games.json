@@ -5,8 +5,8 @@
     "category": "Arcade",
     "controls": "Arrow Keys / WASD",
     "description": "Steer the growing serpent across the grid, collect golden fruit, and beat your high score.",
-    "thumbnail": "/src/assets/images/thumb_snake_1796365825236.jpg",
-    "iframe": "/games/snake.html"
+    "thumbnail": "./src/assets/images/thumb_snake_1796365825236.jpg",
+    "iframe": "./games/snake.html"
   },
   {
     "id": "tile-2048",
@@ -14,8 +14,8 @@
     "category": "Puzzle",
     "controls": "Arrow Keys / Swipe",
     "description": "Slide numbered tiles across the 4x4 board to merge matching pairs and reach 2048.",
-    "thumbnail": "/src/assets/images/thumb_2048_1796365825552.jpg",
-    "iframe": "/games/2048.html"
+    "thumbnail": "./src/assets/images/thumb_2048_1796365825552.jpg",
+    "iframe": "./games/2048.html"
   },
   {
     "id": "brick-breaker",
@@ -23,8 +23,8 @@
     "category": "Arcade",
     "controls": "Mouse / Arrow Keys",
     "description": "Deflect the energy ball with precision paddle angles to shatter every brick row.",
-    "thumbnail": "/src/assets/images/thumb_brick_breaker_1796365826197.jpg",
-    "iframe": "/games/brick-breaker.html"
+    "thumbnail": "./src/assets/images/thumb_brick_breaker_1796365826197.jpg",
+    "iframe": "./games/brick-breaker.html"
   },
   {
     "id": "block-stack",
@@ -32,8 +32,8 @@
     "category": "Puzzle",
     "controls": "Arrows / Space Drop",
     "description": "Rotate and place falling polyomino blocks to clear horizontal lines as speed ramps up.",
-    "thumbnail": "/src/assets/images/thumb_tetris_1796365825402.jpg",
-    "iframe": "/games/tetris.html"
+    "thumbnail": "./src/assets/images/thumb_tetris_1796365825402.jpg",
+    "iframe": "./games/tetris.html"
   },
   {
     "id": "starfield-dodger",
@@ -41,8 +41,8 @@
     "category": "Action",
     "controls": "WASD / Mouse Drag",
     "description": "Pilot your starfighter through an asteroid belt and collect amber shields to survive.",
-    "thumbnail": "/src/assets/images/thumb_space_dodger_1796365826483.jpg",
-    "iframe": "/games/space-dodger.html"
+    "thumbnail": "./src/assets/images/thumb_space_dodger_1796365826483.jpg",
+    "iframe": "./games/space-dodger.html"
   },
   {
     "id": "slate-sweeper",
@@ -50,8 +50,8 @@
     "category": "Strategy",
     "controls": "Click / Right-Click Flag",
     "description": "Deduce hidden mine locations using numeric adjacency clues across a 10x10 slate board.",
-    "thumbnail": "/src/assets/images/thumb_minesweeper_1796365827360.jpg",
-    "iframe": "/games/minesweeper.html"
+    "thumbnail": "./src/assets/images/thumb_minesweeper_1796365827360.jpg",
+    "iframe": "./games/minesweeper.html"
   },
   {
     "id": "paddle-duel",
@@ -60,7 +60,7 @@
     "controls": "W & S / Mouse",
     "description": "Face an adaptive rally bot in first-to-seven table tennis with escalating ball speed.",
     "thumbnail": "svg:pong",
-    "iframe": "/games/pong.html"
+    "iframe": "./games/pong.html"
   },
   {
     "id": "symbol-match",
@@ -69,6 +69,6 @@
     "controls": "Click / Tap",
     "description": "Flip geometric tiles and pair all eight hidden symbols in the fewest possible moves.",
     "thumbnail": "svg:memory",
-    "iframe": "/games/memory-match.html"
+    "iframe": "./games/memory-match.html"
   }
 ]

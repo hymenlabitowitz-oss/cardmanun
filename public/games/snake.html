@@ -107,8 +107,15 @@
     let dir = { x: 1, y: 0 };
     let nextDir = { x: 1, y: 0 };
     let food = { x: 14, y: 10 };
+    function getBest(key) {
+      try { return Number(localStorage.getItem(key) || 0); } catch { return 0; }
+    }
+    function saveBest(key, val) {
+      try { localStorage.setItem(key, String(val)); } catch {}
+    }
+
     let score = 0;
-    let best = Number(localStorage.getItem('snake_best') || 0);
+    let best = getBest('snake_best');
     let state = 'MENU';
     let muted = false;
     let timer = null;
@@ -182,7 +189,7 @@
         if (score > best) {
           best = score;
           bestEl.textContent = best;
-          localStorage.setItem('snake_best', String(best));
+          saveBest('snake_best', best);
         }
         beep(640, 0.09);
         placeFood();
