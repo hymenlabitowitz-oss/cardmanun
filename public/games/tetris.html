@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Block Stack</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      background: #0b0f16;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+      user-select: none;
+    }
+    .well {
+      position: relative;
+      height: min(86vh, 520px);
+      aspect-ratio: 1 / 2;
+      background: #111827;
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    canvas { width: 100%; height: 100%; display: block; }
+    .side {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 150px;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat {
+      background: #171e2b;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .stat span { display: block; font-size: 11px; color: #94a3b8; }
+    .stat strong { font-size: 20px; color: #f59e0b; }
+    .controls { font-size: 12px; color: #94a3b8; line-height: 1.5; }
+    button {
+      background: #f59e0b;
+      color: #0b0f16;
+      border: 0;
+      border-radius: 6px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(11, 15, 22, 0.86);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+      padding: 16px;
+    }
+    .overlay[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <div class="well">
+    <canvas id="c" width="240" height="480"></canvas>
+    <div id="overlay" class="overlay">
+      <h2 id="title" style="margin:0;">Block Stack</h2>
+      <p id="sub" style="margin:0;color:#94a3b8;font-size:13px;">Clear rows with falling blocks.</p>
+      <button id="start-btn" type="button">Start Game</button>
+    </div>
+  </div>
+  <div class="side">
+    <div class="stat"><span>Score</span><strong id="score">0</strong></div>
+    <div class="stat"><span>Lines</span><strong id="lines">0</strong></div>
+    <div class="stat"><span>Level</span><strong id="level">1</strong></div>
+    <button id="restart-btn" type="button">Restart</button>
+    <div class="controls">
+      Left/Right: Move<br/>
+      Up: Rotate<br/>
+      Down: Soft Drop<br/>
+      Space: Hard Drop
+    </div>
+  </div>
+  <script>
+    const canvas = document.getElementById('c');
+    const ctx = canvas.getContext('2d');
+    const COLS = 10, ROWS = 20, SIZE = 24;
+    const COLORS = [null, '#f59e0b', '#10b981', '#0ea5e9', '#ea580c', '#eab308', '#64748b', '#f43f5e'];
+    const SHAPES = [
+      [[1,1,1,1]],
+      [[2,2],[2,2]],
+      [[0,3,0],[3,3,3]],
+      [[4,0,0],[4,4,4]],
+      [[0,0,5],[5,5,5]],
+      [[6,6,0],[0,6,6]],
+      [[0,7,7],[7,7,0]],
+    ];
+
+    let board = [], piece = null, score = 0, lines = 0, level = 1, active = false, lastDrop = 0;
+    const scoreEl = document.getElementById('score');
+    const linesEl = document.getElementById('lines');
+    const levelEl = document.getElementById('level');
+    const overlay = document.getElementById('overlay');
+
+    function createBoard() {
+      return Array.from({ length: ROWS }, () => Array(COLS).fill(0));
+    }
+
+    function spawn() {
+      const shape = SHAPES[Math.floor(Math.random() * SHAPES.length)].map((r) => [...r]);
+      piece = { shape, x: Math.floor((COLS - shape[0].length) / 2), y: 0 };
+      if (collides(piece.shape, piece.x, piece.y)) {
+        active = false;
+        document.getElementById('title').textContent = 'Game Over';
+        document.getElementById('sub').textContent = `Score: ${score}`;
+        document.getElementById('start-btn').textContent = 'Play Again';
+        overlay.hidden = false;
+      }
+    }
+
+    function collides(shape, px, py) {
+      for (let r = 0; r < shape.length; r++) {
+        for (let c = 0; c < shape[r].length; c++) {
+          if (!shape[r][c]) continue;
+          const x = px + c, y = py + r;
+          if (x < 0 || x >= COLS || y >= ROWS || (y >= 0 && board[y][x])) return true;
+        }
+      }
+      return false;
+    }
+
+    function merge() {
+      piece.shape.forEach((row, r) => row.forEach((v, c) => {
+        if (v && piece.y + r >= 0) board[piece.y + r][piece.x + c] = v;
+      }));
+      let cleared = 0;
+      board = board.filter((row) => {
+        if (row.every((v) => v !== 0)) { cleared++; return false; }
+        return true;
+      });
+      while (board.length < ROWS) board.unshift(Array(COLS).fill(0));
+      if (cleared) {
+        lines += cleared;
+        score += [0, 100, 300, 500, 800][cleared] * level;
+        level = 1 + Math.floor(lines / 8);
+        scoreEl.textContent = score;
+        linesEl.textContent = lines;
+        levelEl.textContent = level;
+      }
+      spawn();
+    }
+
+    function rotate(shape) {
+      return shape[0].map((_, c) => shape.map((r) => r[c]).reverse());
+    }
+
+    function drop() {
+      if (!collides(piece.shape, piece.x, piece.y + 1)) piece.y++;
+      else merge();
+    }
+
+    function draw() {
+      ctx.fillStyle = '#111827';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      board.forEach((row, r) => row.forEach((v, c) => {
+        if (v) {
+          ctx.fillStyle = COLORS[v];
+          ctx.fillRect(c * SIZE + 1, r * SIZE + 1, SIZE - 2, SIZE - 2);
+        }
+      }));
+
+      if (piece) {
+        piece.shape.forEach((row, r) => row.forEach((v, c) => {
+          if (v) {
+            ctx.fillStyle = COLORS[v];
+            ctx.fillRect((piece.x + c) * SIZE + 1, (piece.y + r) * SIZE + 1, SIZE - 2, SIZE - 2);
+          }
+        }));
+      }
+    }
+
+    function startGame() {
+      board = createBoard();
+      score = 0; lines = 0; level = 1;
+      scoreEl.textContent = '0'; linesEl.textContent = '0'; levelEl.textContent = '1';
+      active = true;
+      overlay.hidden = true;
+      spawn();
+      lastDrop = performance.now();
+    }
+
+    function loop(now) {
+      if (active) {
+        const interval = Math.max(120, 620 - (level - 1) * 55);
+        if (now - lastDrop > interval) {
+          drop();
+          lastDrop = now;
+        }
+      }
+      draw();
+      requestAnimationFrame(loop);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (!active || !piece) return;
+      if (['ArrowLeft', 'ArrowRight', 'ArrowDown', 'ArrowUp', ' '].includes(e.key)) e.preventDefault();
+      if (e.key === 'ArrowLeft' && !collides(piece.shape, piece.x - 1, piece.y)) piece.x--;
+      else if (e.key === 'ArrowRight' && !collides(piece.shape, piece.x + 1, piece.y)) piece.x++;
+      else if (e.key === 'ArrowDown') drop();
+      else if (e.key === 'ArrowUp') {
+        const rot = rotate(piece.shape);
+        if (!collides(rot, piece.x, piece.y)) piece.shape = rot;
+      } else if (e.key === ' ') {
+        while (!collides(piece.shape, piece.x, piece.y + 1)) piece.y++;
+        merge();
+      }
+    });
+
+    document.getElementById('start-btn').addEventListener('click', startGame);
+    document.getElementById('restart-btn').addEventListener('click', startGame);
+    board = createBoard();
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>

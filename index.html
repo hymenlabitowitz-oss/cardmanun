@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RecessArcade — Unblocked Browser Games</title>
+    <meta
+      name="description"
+      content="An unblocked browser games hub built with HTML, CSS, and JavaScript, loading each game via iframe from a JSON catalog."
+    />
+    <meta property="og:title" content="RecessArcade — Unblocked Browser Games" />
+    <meta
+      property="og:description"
+      content="An unblocked browser games hub built with HTML, CSS, and JavaScript, loading each game via iframe from a JSON catalog."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand-link">RecessArcade</a>
+
+        <nav class="top-nav" aria-label="Game categories">
+          <a href="#catalog-section" class="nav-link" data-category-nav="All">All Games</a>
+          <a href="#catalog-section" class="nav-link" data-category-nav="Arcade">Arcade</a>
+          <a href="#catalog-section" class="nav-link" data-category-nav="Puzzle">Puzzle</a>
+          <a href="#catalog-section" class="nav-link" data-category-nav="Strategy">Strategy</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" id="random-game-btn" class="btn btn-primary">
+            Random Game
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="main-content">
+      <section id="player-stage" class="player-stage" hidden aria-live="polite">
+        <div class="container">
+          <div class="player-shell">
+            <div class="player-topbar">
+              <div class="player-title-group">
+                <h2 id="player-title" class="player-title">Select a Game</h2>
+                <p id="player-meta" class="player-meta"></p>
+              </div>
+              <div class="player-actions">
+                <button type="button" id="player-reload-btn" class="btn btn-secondary">
+                  Reload Frame
+                </button>
+                <button type="button" id="player-fullscreen-btn" class="btn btn-secondary">
+                  Fullscreen
+                </button>
+                <button type="button" id="player-close-btn" class="btn btn-ghost">
+                  Close
+                </button>
+              </div>
+            </div>
+
+            <div id="iframe-wrapper" class="iframe-wrapper">
+              <iframe
+                id="game-iframe"
+                title="Game Viewport"
+                src="about:blank"
+                allowfullscreen
+                loading="eager"
+                sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-forms"
+              ></iframe>
+            </div>
+
+            <div class="player-footer">
+              <span id="player-controls-text" class="player-controls"></span>
+              <span id="player-iframe-url" class="player-source"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="hero-section" class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="hero-kicker">HTML · CSS · JavaScript · JSON Iframe Catalog</p>
+            <h1 class="hero-headline">Play Unblocked Browser Games Instantly</h1>
+            <p class="hero-description">
+              Browse fast, distraction-free arcade, puzzle, and strategy classics. Every title is
+              defined in <code>games.json</code> and launches directly inside an isolated iframe stage.
+            </p>
+            <div class="hero-cta-row">
+              <button type="button" id="hero-play-btn" class="btn btn-primary btn-lg">
+                Play Featured Game
+              </button>
+              <button type="button" id="open-add-modal-btn" class="btn btn-secondary btn-lg">
+                Manage Iframes &amp; JSON
+              </button>
+            </div>
+          </div>
+
+          <article id="hero-featured-card" class="featured-card">
+            <div class="featured-media">
+              <img
+                id="featured-thumb"
+                src="/src/assets/images/thumb_snake_1796365825236.jpg"
+                alt="Featured game preview"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+            <div class="featured-body">
+              <p class="card-meta" id="featured-meta">Featured · Arcade · Keyboard</p>
+              <h2 class="featured-title" id="featured-title">Neon Grid Snake</h2>
+              <p class="featured-desc" id="featured-desc">
+                Classic grid snake with crisp controls, speed scaling, and instant restarts.
+              </p>
+              <button type="button" id="featured-launch-btn" class="btn btn-secondary">
+                Launch Game
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="catalog-section" class="catalog-section">
+        <div class="container">
+          <div class="catalog-header">
+            <div class="catalog-title-block">
+              <h2 class="section-heading">Game Library</h2>
+              <p id="catalog-count" class="catalog-count">Loading games.json...</p>
+            </div>
+
+            <div class="catalog-controls">
+              <label class="search-field" for="game-search">
+                <span class="sr-only">Search games</span>
+                <input
+                  type="search"
+                  id="game-search"
+                  class="search-input"
+                  placeholder="Search games..."
+                  autocomplete="off"
+                />
+              </label>
+
+              <div id="category-filters" class="filter-group" role="tablist" aria-label="Filter by category">
+                <button type="button" class="filter-tab is-active" data-category="All" role="tab" aria-selected="true">
+                  All
+                </button>
+                <button type="button" class="filter-tab" data-category="Arcade" role="tab" aria-selected="false">
+                  Arcade
+                </button>
+                <button type="button" class="filter-tab" data-category="Puzzle" role="tab" aria-selected="false">
+                  Puzzle
+                </button>
+                <button type="button" class="filter-tab" data-category="Action" role="tab" aria-selected="false">
+                  Action
+                </button>
+                <button type="button" class="filter-tab" data-category="Strategy" role="tab" aria-selected="false">
+                  Strategy
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="games-grid" class="games-grid" aria-live="polite"></div>
+
+          <div id="empty-state" class="empty-state" hidden>
+            <p class="empty-title">No matching games found</p>
+            <p class="empty-desc">Try clearing your search term or switching back to all categories.</p>
+            <button type="button" id="reset-filters-btn" class="btn btn-secondary">
+              Reset Filters
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-copy">RecessArcade · Pure HTML, CSS &amp; JS Iframe Arcade</p>
+        <div class="footer-links">
+          <button type="button" id="view-json-btn" class="footer-link-btn">
+            Inspect games.json
+          </button>
+          <a href="#top" class="footer-link">Back to top</a>
+        </div>
+      </div>
+    </footer>
+
+    <dialog id="custom-game-modal" class="modal-dialog" aria-labelledby="modal-title">
+      <div class="modal-surface">
+        <div class="modal-header">
+          <h2 id="modal-title" class="modal-title">Add Game Iframe &amp; Export JSON</h2>
+          <button type="button" id="close-modal-btn" class="btn btn-ghost" aria-label="Close dialog">
+            Close
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <form id="add-game-form" class="modal-form">
+            <div class="form-row-two">
+              <div class="form-field">
+                <label for="input-title">Game Title</label>
+                <input id="input-title" type="text" required placeholder="e.g. Retro Slope" />
+              </div>
+
+              <div class="form-field">
+                <label for="input-category">Category</label>
+                <select id="input-category">
+                  <option value="Arcade">Arcade</option>
+                  <option value="Puzzle">Puzzle</option>
+                  <option value="Action">Action</option>
+                  <option value="Strategy">Strategy</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row-two">
+              <div class="form-field">
+                <label for="input-iframe">Iframe URL</label>
+                <input
+                  id="input-iframe"
+                  type="url"
+                  required
+                  placeholder="https://example.com/game/index.html or /games/my-game.html"
+                />
+              </div>
+
+              <div class="form-field">
+                <label for="input-controls">Controls Hint</label>
+                <input id="input-controls" type="text" placeholder="Arrow Keys / Mouse" />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="input-description">Short Description</label>
+              <input
+                id="input-description"
+                type="text"
+                maxlength="120"
+                placeholder="One-line summary of the game"
+              />
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Add to Library</button>
+              <button type="button" id="reset-custom-btn" class="btn btn-ghost">
+                Clear Custom Games
+              </button>
+            </div>
+          </form>
+
+          <div class="json-viewer-block">
+            <div class="json-viewer-header">
+              <span class="json-viewer-label">Current games.json Payload</span>
+              <button type="button" id="copy-json-btn" class="btn btn-secondary">
+                Copy JSON
+              </button>
+            </div>
+            <pre id="json-preview-code" class="json-preview"></pre>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
