@@ -64,6 +64,10 @@ pre {
   outline-offset: 2px;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -167,6 +171,12 @@ pre {
 
 .btn:active {
   transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
 }
 
 .btn-lg {
@@ -282,12 +292,15 @@ pre {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--text-primary);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .player-source {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--text-muted);
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -304,6 +317,10 @@ pre {
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
   gap: 36px;
   align-items: stretch;
+}
+
+.hero-grid:has(.featured-card[hidden]) {
+  grid-template-columns: 1fr;
 }
 
 .hero-copy {

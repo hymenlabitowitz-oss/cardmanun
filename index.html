@@ -74,9 +74,9 @@
               <iframe
                 id="game-iframe"
                 title="Game Viewport"
+                allow="autoplay; payment; fullscreen; microphone; focus-without-user-activation *; screen-wake-lock; gamepad; clipboard-read; clipboard-write; accelerometer; gyroscope; keyboard-map"
                 allowfullscreen
                 loading="eager"
-                sandbox="allow-scripts allow-pointer-lock allow-forms"
               ></iframe>
             </div>
 
@@ -107,21 +107,19 @@
             </div>
           </div>
 
-          <article id="hero-featured-card" class="featured-card">
+          <article id="hero-featured-card" class="featured-card" hidden>
             <div class="featured-media">
               <img
                 id="featured-thumb"
-                src="./src/assets/images/thumb_snake_1796365825236.jpg"
+                src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
                 alt="Featured game preview"
                 referrerpolicy="no-referrer"
               />
             </div>
             <div class="featured-body">
-              <p class="card-meta" id="featured-meta">Featured · Arcade · Keyboard</p>
-              <h2 class="featured-title" id="featured-title">Neon Grid Snake</h2>
-              <p class="featured-desc" id="featured-desc">
-                Classic grid snake with crisp controls, speed scaling, and instant restarts.
-              </p>
+              <p class="card-meta" id="featured-meta"></p>
+              <h2 class="featured-title" id="featured-title"></h2>
+              <p class="featured-desc" id="featured-desc"></p>
               <button type="button" id="featured-launch-btn" class="btn btn-secondary">
                 Launch Game
               </button>
@@ -173,8 +171,8 @@
           <div id="games-grid" class="games-grid" aria-live="polite"></div>
 
           <div id="empty-state" class="empty-state" hidden>
-            <p class="empty-title">No matching games found</p>
-            <p class="empty-desc">Try clearing your search term or switching back to all categories.</p>
+            <p id="empty-title" class="empty-title">No matching games found</p>
+            <p id="empty-desc" class="empty-desc">Try clearing your search term or switching back to all categories.</p>
             <button type="button" id="reset-filters-btn" class="btn btn-secondary">
               Reset Filters
             </button>
@@ -225,12 +223,12 @@
 
             <div class="form-row-two">
               <div class="form-field">
-                <label for="input-iframe">Iframe URL</label>
+                <label for="input-iframe">Iframe URL or Embed Tag</label>
                 <input
                   id="input-iframe"
-                  type="url"
+                  type="text"
                   required
-                  placeholder="https://example.com/game/index.html or /games/my-game.html"
+                  placeholder="https://... or paste <iframe> HTML"
                 />
               </div>
 

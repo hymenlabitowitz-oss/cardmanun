@@ -12,12 +12,15 @@ const els = {
   gamesGrid: document.getElementById('games-grid'),
   catalogCount: document.getElementById('catalog-count'),
   emptyState: document.getElementById('empty-state'),
+  emptyTitle: document.getElementById('empty-title'),
+  emptyDesc: document.getElementById('empty-desc'),
   searchInput: document.getElementById('game-search'),
   filterButtons: Array.from(document.querySelectorAll('#category-filters .filter-tab')),
   navLinks: Array.from(document.querySelectorAll('.top-nav [data-category-nav]')),
   resetFiltersBtn: document.getElementById('reset-filters-btn'),
   randomGameBtn: document.getElementById('random-game-btn'),
   heroPlayBtn: document.getElementById('hero-play-btn'),
+  featuredCard: document.getElementById('hero-featured-card'),
   featuredLaunchBtn: document.getElementById('featured-launch-btn'),
   featuredTitle: document.getElementById('featured-title'),
   featuredMeta: document.getElementById('featured-meta'),
@@ -69,6 +72,19 @@ function saveCustomGames(games) {
   } catch {
     // Ignore storage quota errors
   }
+}
+
+function extractIframeSrc(rawInput) {
+  const value = String(rawInput || '').trim();
+  if (!value) return '';
+  if (value.toLowerCase().includes('<iframe')) {
+    const match = value.match(/src\s*=\s*["']([^"']+)["']/i);
+    if (match && match[1]) {
+      const doc = new DOMParser().parseFromString(match[1], 'text/html');
+      return (doc.documentElement.textContent || match[1]).trim();
+    }
+  }
+  return value;
 }
 
 function isSafeIframeUrl(url) {
@@ -200,6 +216,200 @@ function createSvgArtwork(type, title) {
     return svg;
   }
 
+  if (type === 'svg:build-royale') {
+    const sky = document.createElementNS(svgNS, 'rect');
+    sky.setAttribute('width', '400');
+    sky.setAttribute('height', '220');
+    sky.setAttribute('fill', '#1c3b5a');
+    svg.appendChild(sky);
+
+    const grass = document.createElementNS(svgNS, 'rect');
+    grass.setAttribute('y', '210');
+    grass.setAttribute('width', '400');
+    grass.setAttribute('height', '90');
+    grass.setAttribute('fill', '#2d6a3e');
+    svg.appendChild(grass);
+
+    const wall = document.createElementNS(svgNS, 'rect');
+    wall.setAttribute('x', '104');
+    wall.setAttribute('y', '128');
+    wall.setAttribute('width', '76');
+    wall.setAttribute('height', '86');
+    wall.setAttribute('rx', '4');
+    wall.setAttribute('fill', '#c99a5b');
+    wall.setAttribute('stroke', '#8a5a2b');
+    wall.setAttribute('stroke-width', '3');
+    svg.appendChild(wall);
+
+    const ramp = document.createElementNS(svgNS, 'polygon');
+    ramp.setAttribute('points', '180,214 274,214 274,132');
+    ramp.setAttribute('fill', '#d6a966');
+    ramp.setAttribute('stroke', '#8a5a2b');
+    ramp.setAttribute('stroke-width', '3');
+    svg.appendChild(ramp);
+
+    const chest = document.createElementNS(svgNS, 'rect');
+    chest.setAttribute('x', '286');
+    chest.setAttribute('y', '186');
+    chest.setAttribute('width', '42');
+    chest.setAttribute('height', '28');
+    chest.setAttribute('rx', '4');
+    chest.setAttribute('fill', '#f59e0b');
+    chest.setAttribute('stroke', '#92400e');
+    chest.setAttribute('stroke-width', '3');
+    svg.appendChild(chest);
+
+    const crossRing = document.createElementNS(svgNS, 'circle');
+    crossRing.setAttribute('cx', '200');
+    crossRing.setAttribute('cy', '96');
+    crossRing.setAttribute('r', '22');
+    crossRing.setAttribute('fill', 'none');
+    crossRing.setAttribute('stroke', '#ffd23f');
+    crossRing.setAttribute('stroke-width', '3');
+    svg.appendChild(crossRing);
+
+    const crossDot = document.createElementNS(svgNS, 'circle');
+    crossDot.setAttribute('cx', '200');
+    crossDot.setAttribute('cy', '96');
+    crossDot.setAttribute('r', '4');
+    crossDot.setAttribute('fill', '#ffd23f');
+    svg.appendChild(crossDot);
+    return svg;
+  }
+
+  if (type === 'svg:retro-bowl') {
+    const turf = document.createElementNS(svgNS, 'rect');
+    turf.setAttribute('width', '400');
+    turf.setAttribute('height', '300');
+    turf.setAttribute('fill', '#14532d');
+    svg.appendChild(turf);
+
+    const endzone = document.createElementNS(svgNS, 'rect');
+    endzone.setAttribute('width', '64');
+    endzone.setAttribute('height', '300');
+    endzone.setAttribute('fill', '#1e3a8a');
+    svg.appendChild(endzone);
+
+    for (let x = 64; x < 400; x += 56) {
+      const yard = document.createElementNS(svgNS, 'line');
+      yard.setAttribute('x1', String(x));
+      yard.setAttribute('y1', '0');
+      yard.setAttribute('x2', String(x));
+      yard.setAttribute('y2', '300');
+      yard.setAttribute('stroke', 'rgba(248,250,252,0.28)');
+      yard.setAttribute('stroke-width', '3');
+      svg.appendChild(yard);
+    }
+
+    const arc = document.createElementNS(svgNS, 'path');
+    arc.setAttribute('d', 'M 105 190 Q 200 72 308 138');
+    arc.setAttribute('fill', 'none');
+    arc.setAttribute('stroke', '#f59e0b');
+    arc.setAttribute('stroke-width', '4');
+    arc.setAttribute('stroke-dasharray', '10 8');
+    svg.appendChild(arc);
+
+    const ball = document.createElementNS(svgNS, 'ellipse');
+    ball.setAttribute('cx', '210');
+    ball.setAttribute('cy', '132');
+    ball.setAttribute('rx', '34');
+    ball.setAttribute('ry', '20');
+    ball.setAttribute('transform', 'rotate(-18 210 132)');
+    ball.setAttribute('fill', '#b45309');
+    ball.setAttribute('stroke', '#fde68a');
+    ball.setAttribute('stroke-width', '3');
+    svg.appendChild(ball);
+
+    const laces = document.createElementNS(svgNS, 'line');
+    laces.setAttribute('x1', '196');
+    laces.setAttribute('y1', '136');
+    laces.setAttribute('x2', '224');
+    laces.setAttribute('y2', '128');
+    laces.setAttribute('stroke', '#f8fafc');
+    laces.setAttribute('stroke-width', '3');
+    laces.setAttribute('stroke-linecap', 'round');
+    svg.appendChild(laces);
+
+    return svg;
+  }
+
+  if (type === 'svg:2048') {
+    const tiles = [
+      { x: 96, y: 46, bg: '#1e293b', fg: '#f8fafc', label: '2' },
+      { x: 204, y: 46, bg: '#d97706', fg: '#0b0f16', label: '16' },
+      { x: 96, y: 154, bg: '#059669', fg: '#f8fafc', label: '128' },
+      { x: 204, y: 154, bg: '#fbbf24', fg: '#0b0f16', label: '2048' },
+    ];
+
+    const board = document.createElementNS(svgNS, 'rect');
+    board.setAttribute('x', '80');
+    board.setAttribute('y', '30');
+    board.setAttribute('width', '240');
+    board.setAttribute('height', '240');
+    board.setAttribute('rx', '14');
+    board.setAttribute('fill', '#171e2b');
+    board.setAttribute('stroke', '#334155');
+    board.setAttribute('stroke-width', '2');
+    svg.appendChild(board);
+
+    tiles.forEach((t) => {
+      const rect = document.createElementNS(svgNS, 'rect');
+      rect.setAttribute('x', String(t.x));
+      rect.setAttribute('y', String(t.y));
+      rect.setAttribute('width', '100');
+      rect.setAttribute('height', '100');
+      rect.setAttribute('rx', '10');
+      rect.setAttribute('fill', t.bg);
+      svg.appendChild(rect);
+
+      const text = document.createElementNS(svgNS, 'text');
+      text.setAttribute('x', String(t.x + 50));
+      text.setAttribute('y', String(t.y + 60));
+      text.setAttribute('text-anchor', 'middle');
+      text.setAttribute('fill', t.fg);
+      text.setAttribute('font-family', 'system-ui, sans-serif');
+      text.setAttribute('font-weight', '700');
+      text.setAttribute('font-size', t.label.length > 3 ? '28' : '34');
+      text.textContent = t.label;
+      svg.appendChild(text);
+    });
+
+    return svg;
+  }
+
+  if (type === 'svg:tetris') {
+    const well = document.createElementNS(svgNS, 'rect');
+    well.setAttribute('x', '118');
+    well.setAttribute('y', '24');
+    well.setAttribute('width', '164');
+    well.setAttribute('height', '252');
+    well.setAttribute('rx', '10');
+    well.setAttribute('fill', '#171e2b');
+    well.setAttribute('stroke', '#334155');
+    well.setAttribute('stroke-width', '2');
+    svg.appendChild(well);
+
+    const blocks = [
+      [130, 234, '#f59e0b'], [166, 234, '#f59e0b'], [202, 234, '#f59e0b'], [238, 234, '#10b981'],
+      [130, 198, '#0ea5e9'], [166, 198, '#0ea5e9'], [238, 198, '#10b981'],
+      [166, 162, '#0ea5e9'], [202, 162, '#ea580c'], [238, 162, '#10b981'],
+      [166, 78, '#f43f5e'], [202, 78, '#f43f5e'], [202, 42, '#f43f5e'], [238, 78, '#f43f5e'],
+    ];
+
+    blocks.forEach(([x, y, color]) => {
+      const cell = document.createElementNS(svgNS, 'rect');
+      cell.setAttribute('x', String(x));
+      cell.setAttribute('y', String(y));
+      cell.setAttribute('width', '32');
+      cell.setAttribute('height', '32');
+      cell.setAttribute('rx', '4');
+      cell.setAttribute('fill', color);
+      svg.appendChild(cell);
+    });
+
+    return svg;
+  }
+
   // Generic custom iframe artwork
   const frame = document.createElementNS(svgNS, 'rect');
   frame.setAttribute('x', '52');
@@ -282,7 +492,18 @@ function renderCatalog() {
       ? `${totalLabel} ready in iframe`
       : `${totalLabel} in ${state.activeCategory}`;
 
+  if (allGames.length === 0) {
+    els.emptyTitle.textContent = 'No games in catalog';
+    els.emptyDesc.textContent = 'Add an iframe URL via Manage Iframes & JSON or populate public/games.json.';
+    els.resetFiltersBtn.textContent = 'Add Game Iframe';
+    els.emptyState.hidden = false;
+    return;
+  }
+
   if (filtered.length === 0) {
+    els.emptyTitle.textContent = 'No matching games found';
+    els.emptyDesc.textContent = 'Try clearing your search term or switching back to all categories.';
+    els.resetFiltersBtn.textContent = 'Reset Filters';
     els.emptyState.hidden = false;
     return;
   }
@@ -396,8 +617,16 @@ function toggleFullscreen() {
 
 function updateFeaturedSection() {
   const featured = getAllGames()[0];
-  if (!featured) return;
+  if (!featured) {
+    els.featuredCard.hidden = true;
+    els.heroPlayBtn.textContent = 'Add First Game';
+    els.randomGameBtn.disabled = true;
+    return;
+  }
 
+  els.featuredCard.hidden = false;
+  els.heroPlayBtn.textContent = 'Play Featured Game';
+  els.randomGameBtn.disabled = false;
   els.featuredTitle.textContent = featured.title;
   els.featuredMeta.textContent = `Featured · ${featured.category} · ${featured.controls}`;
   els.featuredDesc.textContent = featured.description;
@@ -439,6 +668,10 @@ function wireEvents() {
   });
 
   els.resetFiltersBtn.addEventListener('click', () => {
+    if (getAllGames().length === 0) {
+      openModal(false);
+      return;
+    }
     state.searchQuery = '';
     els.searchInput.value = '';
     updateCategoryUI('All');
@@ -455,7 +688,11 @@ function wireEvents() {
 
   const launchFeatured = () => {
     const featured = getAllGames()[0];
-    if (featured) launchGame(featured);
+    if (featured) {
+      launchGame(featured);
+    } else {
+      openModal(false);
+    }
   };
 
   els.heroPlayBtn.addEventListener('click', launchFeatured);
@@ -479,7 +716,7 @@ function wireEvents() {
     event.preventDefault();
     const title = els.inputTitle.value.trim();
     const category = els.inputCategory.value;
-    const iframe = els.inputIframe.value.trim();
+    const iframe = extractIframeSrc(els.inputIframe.value);
     const controls = els.inputControls.value.trim() || 'Keyboard / Mouse';
     const description =
       els.inputDescription.value.trim() || 'Custom iframe game added to your local catalog.';
@@ -500,6 +737,7 @@ function wireEvents() {
     saveCustomGames(state.customGames);
     els.addGameForm.reset();
     updateJsonPreview();
+    updateFeaturedSection();
     renderCatalog();
     els.modal.close();
     launchGame(newGame);
@@ -509,6 +747,7 @@ function wireEvents() {
     state.customGames = [];
     saveCustomGames([]);
     updateJsonPreview();
+    updateFeaturedSection();
     renderCatalog();
   });
 
@@ -544,9 +783,12 @@ async function loadGamesCatalog() {
         if (url.includes('/public/')) {
           return list.map((g) => ({
             ...g,
-            iframe: typeof g.iframe === 'string' && g.iframe.startsWith('./games/')
-              ? g.iframe.replace('./games/', './public/games/')
-              : g.iframe,
+            iframe:
+              typeof g.iframe === 'string' && g.iframe.startsWith('./games/')
+                ? g.iframe.replace('./games/', './public/games/')
+                : typeof g.iframe === 'string' && g.iframe.startsWith('./assets/')
+                  ? g.iframe.replace('./assets/', './public/assets/')
+                  : g.iframe,
           }));
         }
         return list;

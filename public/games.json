@@ -1,74 +1,47 @@
 [
   {
-    "id": "neon-snake",
-    "title": "Neon Grid Snake",
-    "category": "Arcade",
-    "controls": "Arrow Keys / WASD",
-    "description": "Steer the growing serpent across the grid, collect golden fruit, and beat your high score.",
-    "thumbnail": "./src/assets/images/thumb_snake_1796365825236.jpg",
-    "iframe": "./games/snake.html"
+    "id": "bloxd-io",
+    "title": "Bloxd.io",
+    "category": "Action",
+    "controls": "WASD · Space · Mouse",
+    "description": "Voxel-style IO adventure with parkour obstacle courses, crafting, creative building, and PvP modes.",
+    "thumbnail": "./src/assets/images/thumb_bloxd_1796368292224.jpg",
+    "iframe": "https://games.crazygames.com/en_US/bloxdhop-io/index.html?czyExpClientOptable4=enabled&czyExpClientAdsDummyAA50=disabled&czyExpClientLiveIntent=enabled&czyExpClientAmazonBidRoute_2=prebid&czyExpClientBidBasedPriceFloor_CZY_21335=highest&czyExpClientAdsHolidayMode_CZY_21360=enabled&czyExpClientAdmiral_2=enabled&czyExpClientAdXFloor_1_CZY_20844=1&czyExpClientAutoRefreshIngameBanners=enabled&czyExpClientVerticalVideoSize_CZY_22165=disabled&czyExpClientMoreInGameBannerSizes_CZY_17692=enabled&czyExpClientGoogleH5Us_CZY_22096=enabled&czyExpClientGoogleH5IosSafari_CZY_22096=enabled&czyExpDisableInterstitialsFirst12h_CZY_18471=disabled&czyExpClientArtworkAbTesting_CZY_20701=enabled&czyExpModelApiTraffic_CZY_21907=enabled&czyExpClientDomainProbe_CZY_21425=disabled&czyExpClientInAppPurchaseAlternativeBillingAndroidValidToken=disabled&czyExpClientFrameGateAndroid=disabled&czyExpClientHappyTimeFullscreen_CZY_21067=enabled&czyExpClientConfirmLeaveGame=enabled&czyExpClientImpressionDiscounting_CZY_20723=disabled&czyExpClientLbRankProgress_CZY_21923=enabled&czyExpClientInAppPurchaseWithGoogleBillingViaLegacyInterception=disabled&czyExpIncreasedLeaderboardProminance=enabled&czyExpClientModelGamePage=knn_v3&czyExpClientInAppPurchaseAlternativeBillingAndroid=enabled&czyExpClientInAppPurchaseAlternativeBillingIOSUS=enabled&v=2.15"
   },
   {
-    "id": "tile-2048",
+    "id": "build-royale",
+    "title": "Build Royale",
+    "category": "Action",
+    "controls": "WASD · Q/F/C Build · Click Shoot",
+    "description": "Third-person 3D island arena shooter with instant walls, floors, ramps, resource harvesting, and chests.",
+    "thumbnail": "svg:build-royale",
+    "iframe": "./assets/aistudio/Build_Royale_fe73b6f8.html"
+  },
+  {
+    "id": "retro-bowl",
+    "title": "Retro Bowl",
+    "category": "Arcade",
+    "controls": "Mouse Drag to Pass · W/S Dodge",
+    "description": "Retro 8-bit American football where you draft a roster, call plays, and throw touchdown passes.",
+    "thumbnail": "svg:retro-bowl",
+    "iframe": "https://game316009.konggames.com/gamez/0031/6009/live/index.html"
+  },
+  {
+    "id": "tile-merge-2048",
     "title": "Tile Merge 2048",
     "category": "Puzzle",
-    "controls": "Arrow Keys / Swipe",
+    "controls": "Arrow Keys / WASD / Swipe",
     "description": "Slide numbered tiles across the 4x4 board to merge matching pairs and reach 2048.",
-    "thumbnail": "./src/assets/images/thumb_2048_1796365825552.jpg",
+    "thumbnail": "svg:2048",
     "iframe": "./games/2048.html"
-  },
-  {
-    "id": "brick-breaker",
-    "title": "Brick Breaker",
-    "category": "Arcade",
-    "controls": "Mouse / Arrow Keys",
-    "description": "Deflect the energy ball with precision paddle angles to shatter every brick row.",
-    "thumbnail": "./src/assets/images/thumb_brick_breaker_1796365826197.jpg",
-    "iframe": "./games/brick-breaker.html"
   },
   {
     "id": "block-stack",
     "title": "Block Stack",
     "category": "Puzzle",
-    "controls": "Arrows / Space Drop",
+    "controls": "Arrows / Space Hard Drop",
     "description": "Rotate and place falling polyomino blocks to clear horizontal lines as speed ramps up.",
-    "thumbnail": "./src/assets/images/thumb_tetris_1796365825402.jpg",
+    "thumbnail": "svg:tetris",
     "iframe": "./games/tetris.html"
-  },
-  {
-    "id": "starfield-dodger",
-    "title": "Starfield Dodger",
-    "category": "Action",
-    "controls": "WASD / Mouse Drag",
-    "description": "Pilot your starfighter through an asteroid belt and collect amber shields to survive.",
-    "thumbnail": "./src/assets/images/thumb_space_dodger_1796365826483.jpg",
-    "iframe": "./games/space-dodger.html"
-  },
-  {
-    "id": "slate-sweeper",
-    "title": "Slate Sweeper",
-    "category": "Strategy",
-    "controls": "Click / Right-Click Flag",
-    "description": "Deduce hidden mine locations using numeric adjacency clues across a 10x10 slate board.",
-    "thumbnail": "./src/assets/images/thumb_minesweeper_1796365827360.jpg",
-    "iframe": "./games/minesweeper.html"
-  },
-  {
-    "id": "paddle-duel",
-    "title": "Paddle Duel",
-    "category": "Arcade",
-    "controls": "W & S / Mouse",
-    "description": "Face an adaptive rally bot in first-to-seven table tennis with escalating ball speed.",
-    "thumbnail": "svg:pong",
-    "iframe": "./games/pong.html"
-  },
-  {
-    "id": "symbol-match",
-    "title": "Symbol Match",
-    "category": "Strategy",
-    "controls": "Click / Tap",
-    "description": "Flip geometric tiles and pair all eight hidden symbols in the fewest possible moves.",
-    "thumbnail": "svg:memory",
-    "iframe": "./games/memory-match.html"
   }
 ]
